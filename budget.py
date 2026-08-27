@@ -1,15 +1,23 @@
 #Temporary Storage
 expenses = []
 
+# Dictionary to track account balance
+accounts = {
+    'Cash': 0.0,
+    'Bank': 0.0,
+    'E-wallet': 0.0
+}
+
 # Main menu loop
 while True:
     print("\n----- Personal Expense Tracker -----")
     print("1. Add Expense")
-    print("2. View Expenses")
-    print("3. Exit")
+    print("2. View Expenses & Balance")
+    print("3. Manage Accounts")
+    print("4. Exit")
 
     # User choice
-    choice = input('Please choose an option (1-3): ')
+    choice = input('Please choose an option (1-4): ')
 
     # Input Validation using if/elif/else
     # Add Expense
@@ -44,22 +52,64 @@ while True:
                 break  # Continue to add another expense
 
 
-    # View Expenses
+    # View Expenses & Balance
     elif choice == '2':
-        print("\n----- View Expenses -----")
-        if not expenses:
-            print("\nNo expenses to display.")
+        print("\n----- View Expenses & Balance -----")
+        net_worth = sum(accounts.values())
+        total_spent = 0
+        
+        if len(expenses) == 0:
+            print("You haven't added any expenses yet!")
         else:
-            total_cost = 0.0
-
             for expense in expenses:
-                print(f"{expense['item']} - ₱{expense['cost']: ,.2f}")
+                print(f"- {expense['item']}: P{expense['cost']:,.2f}")
+                total_spent += expense['cost'] 
+                
+        remaining_balance = net_worth - total_spent
+        
+        print("-" * 30)
+        print(f"STARTING BUDGET:  P{net_worth:,.2f}")
+        print(f"TOTAL SPENT:      P{total_spent:,.2f}")
+        print(f"REMAINING BUDGET: P{remaining_balance:,.2f}")
 
-                #Running Total
-                total_cost += float(expense['cost'])
-
-            print(f"\n{'-' * 30}")
-            print(f"\nTotal Expenses: ₱{total_cost: ,.2f}")
+    # NEW LOGIC: The Formatted Account Menu
+    elif choice == '3':
+        while True:
+            # Recalculate net worth dynamically
+            net_worth = accounts["Cash"] + accounts["Bank"] + accounts["E-wallet"]
+            
+            print("\n--- Account ---")
+            print(f"Net Worth: P{net_worth:,.2f}")
+            print(f"Cash: P{accounts['Cash']:,.2f}")
+            print(f"Bank: P{accounts['Bank']:,.2f}")
+            print(f"E-wallet: P{accounts['E-wallet']:,.2f}")
+            
+            print("\nAdd Budget:")
+            print("1. Cash")
+            print("2. Bank")
+            print("3. E-wallet")
+            print("4. Exit")
+            
+            acc_choice = input("Select an option (1-4): ")
+            
+            if acc_choice in ['1', '2', '3']:
+                if acc_choice == '1': selected_acc = "Cash"
+                elif acc_choice == '2': selected_acc = "Bank"
+                elif acc_choice == '3': selected_acc = "E-wallet"
+                
+                while True:
+                    try:
+                        amount = float(input(f"How much are you adding to {selected_acc}? P"))
+                        accounts[selected_acc] += amount
+                        print(f"Success! Added P{amount:,.2f} to {selected_acc}.")
+                        break
+                    except ValueError:
+                        print("Invalid input. Please enter a valid number.")
+            
+            elif acc_choice == '4':
+                break
+            else:
+                print("Invalid input. Please type 1, 2, 3, or 4.")
 
     elif choice == '3':
         print("\nExiting the tracker. Goodbye!")

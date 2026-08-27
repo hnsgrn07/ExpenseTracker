@@ -35,7 +35,25 @@ while True:
                 except ValueError:
                     print("Invalid input. Please enter a numeric value for the cost.")
 
-            new_expense = {'item': item_name,'cost': item_cost}
+            print("\nWhich account did you use?")
+            print("1. Cash")
+            print("2. Bank")
+            print("3. E-wallet")
+            
+            while True:
+                acc_choice = input("Select an option (1-3): ")
+                if acc_choice in ['1', '2', '3']:
+                    if acc_choice == '1': paying_acc = "Cash"
+                    elif acc_choice == '2': paying_acc = "Bank"
+                    elif acc_choice == '3': paying_acc = "E-wallet"
+                    break # Breaks the account selection loop
+                else:
+                    print("Invalid input. Please type 1, 2, or 3.")
+            
+            # Deduction from the selected account
+            accounts[paying_acc] -= item_cost
+
+            new_expense = {'item': item_name,'cost': item_cost, 'account': paying_acc}
             expenses.append(new_expense)
 
             #Output Confirmation
@@ -111,7 +129,7 @@ while True:
             else:
                 print("Invalid input. Please type 1, 2, 3, or 4.")
 
-    elif choice == '3':
+    elif choice == '4':
         print("\nExiting the tracker. Goodbye!")
         break # This stops the loop and ends the program
     else:

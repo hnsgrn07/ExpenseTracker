@@ -1,3 +1,5 @@
+import json
+
 #Temporary Storage
 expenses = []
 
@@ -130,6 +132,15 @@ while True:
                 print("Invalid input. Please type 1, 2, 3, or 4.")
 
     elif choice == '4':
+        print("\nSaving your data...")
+        # Save expenses to a JSON file
+        data_to_save = {
+            'expenses': expenses,
+            'accounts': accounts
+        }
+        with open("budget_data.json", "w") as f:
+            json.dump(data_to_save, f)
+        print("\nData saved successfully!")
         print("\nExiting the tracker. Goodbye!")
         break # This stops the loop and ends the program
     else:

@@ -1,14 +1,20 @@
 import json
 
-#Temporary Storage
-expenses = []
+print("\n--- Welcome to your Personal Expense Tracker ---")
 
-# Dictionary to track account balance
-accounts = {
-    'Cash': 0.0,
-    'Bank': 0.0,
-    'E-wallet': 0.0
-}
+# NEW LOGIC: Attempt to load existing data before the menu starts
+try:
+    with open(r"C:\Users\Admin\Desktop\Coding\ExpenseTracker\budget_data.json", "r") as file:
+        loaded_data = json.load(file)
+        accounts = loaded_data["saved_accounts"]
+        expenses = loaded_data["saved_expenses"]
+        print("Past data loaded successfully!")
+        
+except FileNotFoundError:
+    # If the file doesn't exist yet, we start completely fresh
+    print("No previous data found. Starting fresh.")
+    expenses = []
+    accounts = {"Cash": 0.0, "Bank": 0.0, "E-wallet": 0.0}
 
 # Main menu loop
 while True:
@@ -135,10 +141,10 @@ while True:
         print("\nSaving your data...")
         # Save expenses to a JSON file
         data_to_save = {
-            'expenses': expenses,
-            'accounts': accounts
+            'saved_expenses': expenses,
+            'saved_accounts': accounts
         }
-        with open("budget_data.json", "w") as f:
+        with open(r"C:\Users\Admin\Desktop\Coding\ExpenseTracker\budget_data.json", "w") as f:
             json.dump(data_to_save, f)
         print("\nData saved successfully!")
         print("\nExiting the tracker. Goodbye!")

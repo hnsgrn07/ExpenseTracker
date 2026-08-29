@@ -30,19 +30,20 @@ while True:
     # Input Validation using if/elif/else
     # Add Expense
     if choice == '1':
-        print("\n----- Add Expense -----")
+        print("\n--- Add New Expenses ---")
         while True:
-            item_name = input("Enter the item name: ").title()
-
+            item_name = input("\nWhat did you buy? ").title()
+            
+            # NEW LOGIC: Ask for the category
+            item_category = input("What category is this (e.g., Food, Transport, Entertainment)? ").title()
+            
             while True:
-                item_cost = float(input("Enter the item cost: "))
                 try:
-                    # Validate that the cost is a number
-                    float(item_cost)
-                    break  # Exit the loop if valid
+                    item_cost = float(input(f"How much did the {item_name} cost? P"))
+                    break 
                 except ValueError:
-                    print("Invalid input. Please enter a numeric value for the cost.")
-
+                    print("Invalid input. Please enter a valid number.")
+            
             print("\nWhich account did you use?")
             print("1. Cash")
             print("2. Bank")
@@ -54,29 +55,32 @@ while True:
                     if acc_choice == '1': paying_acc = "Cash"
                     elif acc_choice == '2': paying_acc = "Bank"
                     elif acc_choice == '3': paying_acc = "E-wallet"
-                    break # Breaks the account selection loop
+                    break 
                 else:
                     print("Invalid input. Please type 1, 2, or 3.")
             
-            # Deduction from the selected account
             accounts[paying_acc] -= item_cost
-
-            new_expense = {'item': item_name,'cost': item_cost, 'account': paying_acc}
+            
+            # NEW LOGIC: Save the category into the dictionary
+            new_expense = {
+                "item": item_name, 
+                "category": item_category, 
+                "cost": item_cost, 
+                "account": paying_acc
+            }
             expenses.append(new_expense)
-
-            #Output Confirmation
-            print(f"\nExpense added: {item_name} - ₱{item_cost:,.2f}")
-
+            
+            print(f"Success! Deducted P{item_cost:,.2f} from {paying_acc} for {item_name} [{item_category}].")
+            
             while True:
-                add_another = input("Do you want to add another expense? (y/n): ").lower()
-                if add_another == 'y' or  add_another == 'n':
-                    break  # Go back to the main menu
+                add_more = input("\nDo you want to add another expense? (y/n): ").lower()
+                if add_more in ['y', 'n']:
+                    break 
                 else:
-                    print("Invalid input. Please enter 'y' for yes or 'n' for no.")
-
-            if add_another == 'n':
-                break  # Continue to add another expense
-
+                    print("Invalid input. Please type 'y' or 'n'.")
+            
+            if add_more == 'n':
+                break
 
     # View Expenses & Balance
     elif choice == '2':
@@ -88,7 +92,9 @@ while True:
             print("You haven't added any expenses yet!")
         else:
             for expense in expenses:
-                print(f"- {expense['item']}: P{expense['cost']:,.2f}")
+                # Display the category along with the item and cost
+                cat = expense.get('category', 'Uncategorized')
+                print(f"- {expense['item']} [{cat}]: P{expense['cost']:,.2f}")
                 total_spent += expense['cost'] 
                 
         remaining_balance = net_worth - total_spent
